@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Register{% endblock %}
+{% block content %}
+
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center" 
+     style="background: linear-gradient(135deg, #f3f4f6, #e0e7ff);">
+  <div class="row w-100 d-flex justify-content-center align-items-center">
+
+    <!-- Image -->
+    <div class="col-md-6 d-none d-md-flex justify-content-center">
+      <img src="{% static 'images/register.svg' %}"
+        class="img-fluid" alt="Sample image" style="max-width:450px;">
+    </div>
+
+    <!-- Form -->
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-lg p-4 rounded-4 border-0" style="background: #ffffff;">
+
+        {% if messages %}
+          {% for msg in messages %}
+            <div class="alert alert-danger">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <h3 class="text-center mb-4 text-success fw-bold">📝 Register</h3>
+
+        <form method="post" action="{% url 'register' %}">
+          {% csrf_token %}
+
+          <!-- Username -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-secondary">Username</label>
+            <input type="text" name="username" class="form-control form-control-lg" placeholder="Enter username" required>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-secondary">Email</label>
+            <input type="email" name="email" class="form-control form-control-lg" placeholder="Enter your email" required>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3 position-relative">
+            <label class="form-label fw-semibold text-secondary">Password</label>
+            <div class="input-group">
+              <input type="password" name="password1" id="password1" class="form-control form-control-lg" placeholder="Enter password" required>
+              <button type="button" class="btn btn-outline-secondary d-flex align-items-center justify-content-center" id="togglePassword1">
+                <svg id="eyeOpen1" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg id="eyeClosed1" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                  <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.9 18.9 0 0 1 5.06-5.94"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="mb-3 position-relative">
+            <label class="form-label fw-semibold text-secondary">Confirm Password</label>
+            <div class="input-group">
+              <input type="password" name="password2" id="password2" class="form-control form-control-lg" placeholder="Confirm password" required>
+              <button type="button" class="btn btn-outline-secondary d-flex align-items-center justify-content-center" id="togglePassword2">
+                <svg id="eyeOpen2" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg id="eyeClosed2" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                  <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.9 18.9 0 0 1 5.06-5.94"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill shadow-sm">Register</button>
+            <p class="small fw-bold mt-2 pt-1 mb-0">
+              Already have an account? <a href="{% url 'login' %}" class="link-primary">Login</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS for password toggle -->
+<script>
+  function setupPasswordToggle(inputId, eyeOpenId, eyeClosedId, toggleBtnId) {
+    const input = document.getElementById(inputId);
+    const eyeOpen = document.getElementById(eyeOpenId);
+    const eyeClosed = document.getElementById(eyeClosedId);
+    const toggleBtn = document.getElementById(toggleBtnId);
+
+    toggleBtn.addEventListener("click", () => {
+      if(input.type === "password") {
+        input.type = "text";
+        eyeOpen.style.display = "none";
+        eyeClosed.style.display = "inline";
+      } else {
+        input.type = "password";
+        eyeOpen.style.display = "inline";
+        eyeClosed.style.display = "none";
+      }
+    });
+  }
+
+  setupPasswordToggle("password1", "eyeOpen1", "eyeClosed1", "togglePassword1");
+  setupPasswordToggle("password2", "eyeOpen2", "eyeClosed2", "togglePassword2");
+</script>
+
+{% endblock %}
